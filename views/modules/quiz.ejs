@@ -1,0 +1,148 @@
+<%- include('../partials/header') %>
+
+<section class="container" style="padding: 3rem 0;">
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2><%= module.title %> - Quiz</h2>
+                    <p style="margin: 0.5rem 0 0 0; color: #6b7280;">
+                        <%= quiz.questions.length %> Questions
+                    </p>
+                </div>
+
+                <form id="quizForm" style="padding: 2rem;">
+                    <% quiz.questions.forEach((question, index) => { %>
+                        <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #e5e7eb;">
+                            <h4>Question <%= index + 1 %> of <%= quiz.questions.length %></h4>
+                            <p style="font-weight: 500; margin-bottom: 1rem;"><%= question.question_text %></p>
+
+                            <div style="margin-bottom: 1rem;">
+                                <% question.options.forEach((option, optionIndex) => { %>
+                                    <div class="form-check">
+                                        <input 
+                                            type="radio" 
+                                            id="q<%= question.id %>_opt<%= optionIndex %>" 
+                                            name="answers[<%= question.id %>]" 
+                                            value="<%= optionIndex %>"
+                                            required
+                                        >
+                                        <label for="q<%= question.id %>_opt<%= optionIndex %>">
+                                            <%= option %>
+                                        </label>
+                                    </div>
+                                <% }); %>
+                            </div>
+                        </div>
+                    <% }); %>
+
+                    <button type="submit" class="btn btn-primary btn-lg">Submit Quiz</button>
+                </form>
+
+                <div id="results" style="display: none; padding: 2rem;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2 id="scoreText"></h2>
+                        <p id="scoreMessage" style="font-size: 1.1rem;"></p>
+                    </div>
+
+                    <div id="responsesContainer" style="margin-bottom: 2rem;"></div>
+
+                    <div style="text-align: center;">
+                        <a href="/modules/<%= module.id %>" class="btn btn-primary">Back to Module</a>
+                        <a href="/modules" class="btn btn-secondary">View All Modules</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quiz Info</h3>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <p><strong>Module:</strong></p>
+                    <p style="margin-bottom: 1rem;"><%= module.title %></p>
+
+                    <p><strong>Questions:</strong></p>
+                    <p style="margin-bottom: 1rem;"><%= quiz.questions.length %></p>
+
+                    <p><strong>Instructions:</strong></p>
+                    <ul style="margin-left: 1rem; color: #6b7280;">
+                        <li>Read each question carefully</li>
+                        <li>Select the best answer</li>
+                        <li>Click Submit when done</li>
+                        <li>You can review your answers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('quizForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(document.getElementById('quizForm'));
+    const answers = {};
+    
+    <% quiz.questions.forEach(q => { %>
+        const answer = formData.get('answers[<%= q.id %>]');
+        if (answer !== null) {
+            answers[<%= q.id %>] = parseInt(answer);
+        }
+    <% }); %>
+
+    try {
+        const response = await fetch('/modules/<%= module.id %>/quiz/<%= quiz.id %>/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ answers })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            // Hide form, show results
+            document.getElementById('quizForm').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+
+            // Display score
+            const scorePercentage = data.score;
+            document.getElementById('scoreText').textContent = scorePercentage + '%';
+
+            if (scorePercentage >= 80) {
+                document.getElementById('scoreMessage').textContent = '🎉 Excellent! You have mastered this module!';
+                document.getElementById('scoreMessage').style.color = '#059669';
+            } else if (scorePercentage >= 60) {
+                document.getElementById('scoreMessage').textContent = '👍 Good job! Keep practicing to improve.';
+                document.getElementById('scoreMessage').style.color = '#f59e0b';
+            } else {
+                document.getElementById('scoreMessage').textContent = '📚 Keep learning! Review the module and try again.';
+                document.getElementById('scoreMessage').style.color = '#ef4444';
+            }
+
+            // Display responses
+            let responsesHTML = '<h3>Review Your Answers</h3>';
+            data.responses.forEach((response, index) => {
+                const statusClass = response.isCorrect ? 'badge-success' : 'badge-danger';
+                const statusText = response.isCorrect ? '✓ Correct' : '✗ Incorrect';
+                responsesHTML += `
+                    <div style="margin-bottom: 1.5rem; padding: 1rem; background-color: #f9fafb; border-radius: 0.375rem;">
+                        <p><strong>Question ${index + 1}:</strong> <span class="badge ${statusClass}">${statusText}</span></p>
+                        <p style="color: #6b7280; margin: 0.5rem 0;">${response.explanation}</p>
+                    </div>
+                `;
+            });
+            document.getElementById('responsesContainer').innerHTML = responsesHTML;
+        }
+    } catch (error) {
+        alert('Error submitting quiz: ' + error.message);
+    }
+});
+</script>
+
+<%- include('../partials/footer') %>

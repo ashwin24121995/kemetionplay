@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+
+<section class="container" style="padding: 3rem 0;">
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2>My Profile</h2>
+                </div>
+                <div style="padding: 2rem;">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <p style="color: #1f2937; font-weight: 500;"><%= user.username %></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <p style="color: #1f2937; font-weight: 500;"><%= user.email %></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Status</label>
+                        <p>
+                            <% if (user.is_18_plus) { %>
+                                <span class="badge badge-success">18+ Verified</span>
+                            <% } else { %>
+                                <span class="badge badge-warning">Pending Verification</span>
+                            <% } %>
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Member Since</label>
+                        <p style="color: #1f2937; font-weight: 500;">
+                            <%= new Date(user.created_at).toLocaleDateString() %>
+                        </p>
+                    </div>
+
+                    <% if (user.last_login) { %>
+                        <div class="form-group">
+                            <label>Last Login</label>
+                            <p style="color: #1f2937; font-weight: 500;">
+                                <%= new Date(user.last_login).toLocaleString() %>
+                            </p>
+                        </div>
+                    <% } %>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="/dashboard" class="btn btn-primary">Back to Dashboard</a>
+                        <a href="/auth/logout" class="btn btn-danger">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quick Links</h3>
+                </div>
+                <div style="padding: 1rem;">
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 1rem;"><a href="/modules">📚 View Modules</a></li>
+                        <li style="margin-bottom: 1rem;"><a href="/forum">💬 Community Forum</a></li>
+                        <li style="margin-bottom: 1rem;"><a href="/privacy">🔒 Privacy Policy</a></li>
+                        <li style="margin-bottom: 1rem;"><a href="/terms">📋 Terms of Use</a></li>
+                        <li style="margin-bottom: 1rem;"><a href="/contact">📧 Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

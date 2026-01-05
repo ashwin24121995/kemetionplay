@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<section class="container" style="padding: 3rem 0;">
+    <a href="/forum" class="btn btn-secondary" style="margin-bottom: 1rem;">← Back to Forum</a>
+
+    <h1>Search Results</h1>
+    <p style="margin-bottom: 2rem; color: #6b7280;">
+        <% if (query) { %>
+            Results for "<%= query %>"
+        <% } else { %>
+            Enter a search term to find discussions
+        <% } %>
+    </p>
+
+    <% if (results.length === 0) { %>
+        <div class="alert alert-info">
+            <% if (query) { %>
+                No discussions found matching "<%= query %>". Try a different search term.
+            <% } else { %>
+                Enter a search term to find discussions.
+            <% } %>
+        </div>
+    <% } else { %>
+        <div style="margin-bottom: 2rem;">
+            <% results.forEach(post => { %>
+                <div class="card" style="margin-bottom: 1rem;">
+                    <div style="padding: 1.5rem;">
+                        <div class="flex-between">
+                            <div style="flex: 1;">
+                                <h3 style="margin-bottom: 0.5rem;">
+                                    <a href="/forum/<%= post.id %>"><%= post.title %></a>
+                                </h3>
+                                <p style="color: #6b7280; margin-bottom: 0.5rem;">
+                                    By <strong><%= post.username %></strong> 
+                                    on <%= new Date(post.created_at).toLocaleDateString() %>
+                                </p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="font-size: 1.25rem; font-weight: 700; color: #6366f1;">
+                                    <%= post.reply_count %>
+                                </p>
+                                <p style="color: #6b7280; font-size: 0.875rem;">Replies</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    <% } %>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,96 @@
+<%- include('../partials/header') %>
+
+<section class="container" style="padding: 3rem 0;">
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex-between">
+                        <div>
+                            <h1><%= module.title %></h1>
+                            <% if (module.difficulty === 'Beginner') { %>
+                                <span class="badge badge-success">Beginner</span>
+                            <% } else if (module.difficulty === 'Intermediate') { %>
+                                <span class="badge badge-warning">Intermediate</span>
+                            <% } else { %>
+                                <span class="badge badge-danger">Advanced</span>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 2rem;">
+                    <p><strong>Description:</strong></p>
+                    <p><%= module.description %></p>
+
+                    <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e5e7eb;">
+
+                    <div style="background-color: #f9fafb; padding: 1.5rem; border-radius: 0.375rem; margin-bottom: 2rem;">
+                        <%- module.content %>
+                    </div>
+
+                    <% if (isLoggedIn) { %>
+                        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e5e7eb;">
+                            <h3>Test Your Knowledge</h3>
+                            <p>Take the quiz to test your understanding of this module's concepts.</p>
+                            <a href="/modules/<%= module.id %>/quiz" class="btn btn-primary btn-lg">Start Quiz</a>
+                        </div>
+                    <% } else { %>
+                        <div class="alert alert-info" style="margin-top: 2rem;">
+                            <a href="/auth/login">Login</a> or <a href="/auth/register">register</a> to take the quiz and track your progress.
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Module Status</h3>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <% if (userProgress) { %>
+                        <p><strong>Status:</strong></p>
+                        <p style="margin-bottom: 1rem;">
+                            <% if (userProgress.status === 'Completed') { %>
+                                <span class="badge badge-success">✓ Completed</span>
+                            <% } else if (userProgress.status === 'In Progress') { %>
+                                <span class="badge badge-warning">In Progress</span>
+                            <% } else { %>
+                                <span class="badge badge-primary">Not Started</span>
+                            <% } %>
+                        </p>
+
+                        <% if (userProgress.quiz_score !== null) { %>
+                            <p><strong>Quiz Score:</strong></p>
+                            <p style="font-size: 1.5rem; font-weight: 700; color: #6366f1; margin-bottom: 1rem;">
+                                <%= Math.round(userProgress.quiz_score) %>%
+                            </p>
+                        <% } %>
+
+                        <p><strong>Last Updated:</strong></p>
+                        <p style="color: #6b7280; margin-bottom: 1rem;">
+                            <%= new Date(userProgress.updated_at).toLocaleString() %>
+                        </p>
+                    <% } else { %>
+                        <p style="color: #6b7280;">
+                            <a href="/auth/login">Login</a> to track your progress on this module.
+                        </p>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1rem;">
+                <div class="card-header">
+                    <h3>Navigation</h3>
+                </div>
+                <div style="padding: 1rem;">
+                    <a href="/modules" class="btn btn-secondary btn-block" style="margin-bottom: 1rem;">← Back to Modules</a>
+                    <a href="/forum" class="btn btn-secondary btn-block">💬 Ask in Forum</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

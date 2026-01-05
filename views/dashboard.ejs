@@ -1,0 +1,124 @@
+<%- include('partials/header') %>
+
+<section class="container" style="padding: 3rem 0;">
+    <h1>Welcome, <%= user.username %>! 👋</h1>
+    <p style="margin-bottom: 2rem; color: #6b7280;">Here's your learning progress and statistics</p>
+
+    <div class="row" style="margin-bottom: 2rem;">
+        <div class="col-3">
+            <div class="card text-center">
+                <h3><%= stats.total_modules %></h3>
+                <p>Total Modules</p>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="card text-center">
+                <h3><%= stats.completed_modules || 0 %></h3>
+                <p>Completed</p>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="card text-center">
+                <h3><%= stats.in_progress_modules || 0 %></h3>
+                <p>In Progress</p>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="card text-center">
+                <h3><%= stats.avg_score || 0 %>%</h3>
+                <p>Avg Score</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Your Learning Progress</h2>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <% if (progress.length === 0) { %>
+                        <p style="text-align: center; color: #6b7280;">
+                            No modules started yet. <a href="/modules">Start learning now!</a>
+                        </p>
+                    <% } else { %>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Module</th>
+                                    <th>Difficulty</th>
+                                    <th>Status</th>
+                                    <th>Score</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% progress.forEach(p => { %>
+                                    <tr>
+                                        <td><strong><%= p.title %></strong></td>
+                                        <td>
+                                            <% if (p.difficulty === 'Beginner') { %>
+                                                <span class="badge badge-success">Beginner</span>
+                                            <% } else if (p.difficulty === 'Intermediate') { %>
+                                                <span class="badge badge-warning">Intermediate</span>
+                                            <% } else { %>
+                                                <span class="badge badge-danger">Advanced</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <% if (p.status === 'Completed') { %>
+                                                <span class="badge badge-success">✓ Completed</span>
+                                            <% } else if (p.status === 'In Progress') { %>
+                                                <span class="badge badge-warning">In Progress</span>
+                                            <% } else { %>
+                                                <span class="badge badge-primary">Not Started</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <% if (p.quiz_score !== null) { %>
+                                                <strong><%= Math.round(p.quiz_score) %>%</strong>
+                                            <% } else { %>
+                                                -
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <a href="/modules/<%= p.module_id %>" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div style="padding: 1rem;">
+                    <a href="/modules" class="btn btn-primary btn-block" style="margin-bottom: 1rem;">📚 Browse Modules</a>
+                    <a href="/forum" class="btn btn-primary btn-block" style="margin-bottom: 1rem;">💬 Community Forum</a>
+                    <a href="/auth/profile" class="btn btn-secondary btn-block" style="margin-bottom: 1rem;">👤 My Profile</a>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1rem;">
+                <div class="card-header">
+                    <h3>Resources</h3>
+                </div>
+                <div style="padding: 1rem;">
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="/fair-play">Fair Play Guidelines</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="/compliance">Compliance Info</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="/contact">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

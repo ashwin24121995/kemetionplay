@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+
+<section class="container" style="padding: 3rem 0;">
+    <h1>Learning Modules</h1>
+    <p style="margin-bottom: 2rem; color: #6b7280;">Master fantasy cricket concepts through our comprehensive modules</p>
+
+    <% if (modules.length === 0) { %>
+        <div class="alert alert-info">
+            No modules available yet. Check back soon!
+        </div>
+    <% } else { %>
+        <div class="row">
+            <% modules.forEach(module => {
+                const progress = userProgress.find(p => p.module_id === module.id);
+                const status = progress ? progress.status : 'Not Started';
+                const score = progress ? progress.quiz_score : null;
+            %>
+                <div class="col-6" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div style="padding: 1.5rem;">
+                            <div class="flex-between" style="margin-bottom: 1rem;">
+                                <h3><%= module.title %></h3>
+                                <% if (module.difficulty === 'Beginner') { %>
+                                    <span class="badge badge-success">Beginner</span>
+                                <% } else if (module.difficulty === 'Intermediate') { %>
+                                    <span class="badge badge-warning">Intermediate</span>
+                                <% } else { %>
+                                    <span class="badge badge-danger">Advanced</span>
+                                <% } %>
+                            </div>
+
+                            <p><%= module.description %></p>
+
+                            <div style="margin: 1rem 0; padding: 1rem; background-color: #f9fafb; border-radius: 0.375rem;">
+                                <% if (status === 'Completed') { %>
+                                    <p style="color: #059669; margin: 0;">
+                                        <strong>✓ Completed</strong>
+                                        <% if (score !== null) { %>
+                                            - Score: <%= Math.round(score) %>%
+                                        <% } %>
+                                    </p>
+                                <% } else if (status === 'In Progress') { %>
+                                    <p style="color: #f59e0b; margin: 0;">
+                                        <strong>⏳ In Progress</strong>
+                                        <% if (score !== null) { %>
+                                            - Score: <%= Math.round(score) %>%
+                                        <% } %>
+                                    </p>
+                                <% } else { %>
+                                    <p style="color: #6b7280; margin: 0;">
+                                        <strong>Not Started</strong>
+                                    </p>
+                                <% } %>
+                            </div>
+
+                            <a href="/modules/<%= module.id %>" class="btn btn-primary">
+                                <% if (status === 'Completed') { %>
+                                    Review Module
+                                <% } else if (status === 'In Progress') { %>
+                                    Continue Learning
+                                <% } else { %>
+                                    Start Learning
+                                <% } %>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    <% } %>
+</section>
+
+<%- include('../partials/footer') %>

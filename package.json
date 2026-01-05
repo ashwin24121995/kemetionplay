@@ -1,0 +1,38 @@
+{
+  "name": "kemetionplay",
+  "version": "1.0.0",
+  "main": "server.js",
+  "description": "Advanced Fantasy Cricket Educational Platform",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init-db": "node config/init-db.js"
+  },
+  "keywords": [
+    "fantasy-cricket",
+    "education",
+    "learning",
+    "platform"
+  ],
+  "author": "Kemetion Play",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^2.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "mysql2": "^3.16.0",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Learning</h4>
+                    <ul>
+                        <li><a href="/modules">Modules</a></li>
+                        <li><a href="/forum">Forum</a></li>
+                        <li><a href="/about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <ul>
+                        <% if (isLoggedIn) { %>
+                            <li><a href="/dashboard">Dashboard</a></li>
+                            <li><a href="/auth/profile">Profile</a></li>
+                            <li><a href="/auth/logout">Logout</a></li>
+                        <% } else { %>
+                            <li><a href="/auth/login">Login</a></li>
+                            <li><a href="/auth/register">Register</a></li>
+                        <% } %>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms of Use</a></li>
+                        <li><a href="/fair-play">Fair Play</a></li>
+                        <li><a href="/compliance">Compliance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li>Email: support@kemetionplay.com</li>
+                        <li>Location: Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kemetion Play. All rights reserved. | Educational use only • 18+ | For educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

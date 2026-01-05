@@ -1,0 +1,80 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+    <div class="container">
+        <h1>Master Fantasy Cricket Concepts</h1>
+        <p>Learn the fundamentals, strategies, and analytics of fantasy cricket through our comprehensive educational platform</p>
+        <% if (!isLoggedIn) { %>
+            <a href="/auth/register" class="btn btn-primary btn-lg">Get Started</a>
+        <% } else { %>
+            <a href="/modules" class="btn btn-primary btn-lg">Start Learning</a>
+        <% } %>
+    </div>
+</section>
+
+<section class="container" style="padding: 4rem 0;">
+    <div class="row">
+        <div class="col-4">
+            <div class="card text-center">
+                <h3><%= moduleCount %></h3>
+                <p>Comprehensive Modules</p>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card text-center">
+                <h3>100%</h3>
+                <p>Free Learning</p>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card text-center">
+                <h3>24/7</h3>
+                <p>Access Anytime</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="background-color: #f9fafb; padding: 4rem 0;">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Why Choose Kemetion Play?</h2>
+        <div class="row">
+            <div class="col-6">
+                <div class="card">
+                    <h3>📚 Structured Learning</h3>
+                    <p>Follow a carefully designed curriculum that takes you from beginner to advanced concepts in fantasy cricket.</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card">
+                    <h3>🎯 Practical Knowledge</h3>
+                    <p>Learn concepts that apply directly to real-world fantasy cricket scenarios and decision-making.</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card">
+                    <h3>👥 Community Forum</h3>
+                    <p>Connect with other learners, ask questions, and share insights in our active community forum.</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card">
+                    <h3>✅ Track Progress</h3>
+                    <p>Monitor your learning journey with detailed progress tracking and performance analytics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="padding: 4rem 0; text-align: center;">
+    <h2>Ready to Learn?</h2>
+    <p style="margin-bottom: 2rem;">Join thousands of learners mastering fantasy cricket concepts</p>
+    <% if (!isLoggedIn) { %>
+        <a href="/auth/register" class="btn btn-primary btn-lg">Create Free Account</a>
+    <% } else { %>
+        <a href="/modules" class="btn btn-primary btn-lg">View Modules</a>
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>
